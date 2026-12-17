@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Private page: keep it out of search engines. Do NOT link to this page from the rest of the site. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Brazilian Zouk Foundations · 4-week course</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --ink: #1f1a17;
+      --muted: #6b625c;
+      --line: #e7ddd3;
+      --card: #ffffff;
+      --accent: #c2410c;
+      --accent-ink: #ffffff;
+      --accent-soft: #fdeee4;
+      --good: #15803d;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 0.4rem; }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 0.8rem; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 600; color: var(--accent); margin-bottom: .5rem; }
+    .lede { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+
+    /* ---------- Hero / video ---------- */
+    .hero { background: #120e0c; color: #fff; padding: 0 0 40px; }
+    .video-box {
+      position: relative; width: 100%; max-width: 880px; margin: 0 auto;
+      aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+    }
+    @media (min-width: 900px) { .video-box { border-radius: 0 0 var(--radius) var(--radius); } }
+    .video-box video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .video-placeholder {
+      position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 20px;
+      background: radial-gradient(circle at 30% 30%, #3a1d10, #120e0c 70%); color: #f5d9c8;
+    }
+    .video-box.missing video { display: none; }
+    .video-box.missing .video-placeholder { display: grid; }
+    .video-placeholder code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 4px; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 28px 0 10px; }
+    .hero h1 em { font-style: italic; color: #fdba74; font-weight: 500; }
+    .hero p { color: #d6ccc4; max-width: 60ch; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; }
+    .hero-meta li { border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 4px 12px; font-size: .88rem; color: #f3e8e0; }
+
+    /* ---------- Deadline banner ---------- */
+    .deadline {
+      display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
+      background: var(--accent-soft); border: 1px solid #f7c9ab; color: #7c2d12;
+      border-radius: var(--radius); padding: 12px 16px; font-size: .95rem;
+    }
+    .hero .deadline { background: rgba(253,186,116,.12); border-color: rgba(253,186,116,.35); color: #fed7aa; }
+    .deadline strong { font-weight: 600; }
+    .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px;
+      padding: 12px 22px; font: 600 1rem Inter, sans-serif; cursor: pointer; text-decoration: none;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover { background: #9a3412; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+    .btn[disabled] { background: #b8aca3; cursor: not-allowed; transform: none; }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn.ghost:hover { background: var(--ink); color: #fff; }
+    .btn.block { width: 100%; }
+
+    /* ---------- Closed cohort note ---------- */
+    .note { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 18px; }
+    .note .icon { font-size: 1.5rem; line-height: 1; }
+
+    /* ---------- Structure ---------- */
+    .split { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+    @media (min-width: 640px) { .split { grid-template-columns: 1fr 1fr; } }
+    .block-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .block-card .big { font-family: Fraunces, serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .block-card .time { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+    /* Moves (interactive chips) */
+    .moves { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
+    .moves { list-style: none; padding: 0; }
+    .move {
+      border: 1.5px solid var(--accent); background: var(--accent-soft); color: #7c2d12; border-radius: 999px; padding: 8px 16px;
+      font: 600 1rem Inter, sans-serif;
+    }
+    .move.bonus { border-style: dashed; background: var(--card); }
+    .move .tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-left: 4px; }
+
+    /* Timeline */
+    .timeline { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+    .timeline li {
+      display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+    }
+    .date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; }
+    .date .d { font-family: Fraunces, serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .date .m { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .venue { margin: 14px 0 0; }
+    .venue a { color: var(--accent); }
+    .timeline .sub { color: var(--muted); font-size: .9rem; }
+    .timeline li.social { border-color: #f7c9ab; background: var(--accent-soft); }
+
+    /* ---------- Pricing ---------- */
+    .prices { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+    @media (min-width: 640px) { .prices { grid-template-columns: 1fr 1fr; } }
+    .price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .price-card.featured { border: 2px solid var(--accent); position: relative; }
+    .price-card .badge { position: absolute; top: -12px; left: 20px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .amount { font-family: Fraunces, serif; font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .amount small { font-family: Inter, sans-serif; font-size: .9rem; font-weight: 500; color: var(--muted); }
+    .was { text-decoration: line-through; color: var(--muted); font-size: 1rem; margin-left: 6px; font-family: Inter, sans-serif; font-weight: 400; }
+    .save { color: var(--good); font-size: .88rem; font-weight: 600; min-height: 1.3em; }
+    .price-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+    .price-card .btn { margin-top: auto; }
+    .pay-note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+
+    /* Private */
+    .private-toggle { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 20px 0 14px; flex-wrap: wrap; }
+    .private-toggle button { border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; font: 500 .95rem Inter, sans-serif; cursor: pointer; color: var(--ink); }
+    .private-toggle button[aria-checked="true"] { background: var(--ink); color: #fff; }
+    .private-result { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    @media (min-width: 640px) { .private-result { grid-template-columns: 1fr auto; } }
+    .private-result .detail { color: var(--muted); font-size: .95rem; }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+    /* Sticky mobile CTA */
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(250,246,241,.96); border-top: 1px solid var(--line); display: none; z-index: 20; backdrop-filter: blur(6px); }
+    @media (max-width: 639px) { .sticky-cta.show { display: block; } body { padding-bottom: 76px; } }
+
+    /* ---------- Modal / form ---------- */
+    dialog { border: 0; border-radius: 18px; padding: 0; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px rgba(0,0,0,.35); color: var(--ink); }
+    dialog::backdrop { background: rgba(18,14,12,.6); backdrop-filter: blur(2px); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 1; }
+    .modal-body { padding: 18px 22px 22px; }
+    .close { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+    .field { margin-bottom: 14px; }
+    .field label, .field legend { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: 1rem Inter, sans-serif; background: #fff; color: var(--ink);
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .field .hint { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+    fieldset.field { border: 0; padding: 0; margin: 0 0 14px; }
+    .radio-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .radio-row label { font-weight: 500; display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; margin: 0; }
+    .radio-row input { width: auto; }
+    .radio-row label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .summary { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; margin-bottom: 14px; color: #7c2d12; }
+    .hidden { display: none !important; }
+    .form-error { color: #b91c1c; font-size: .9rem; margin-top: 10px; }
+    .thanks { text-align: center; padding: 10px 0; }
+    .thanks .check { width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: var(--good); display: grid; place-items: center; font-size: 1.8rem; margin: 0 auto 14px; }
+    .thanks p { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO + VIDEO ================= -->
+  <header class="hero">
+    <div class="video-box" id="videoBox">
+      <!-- Put your video at: zouk-foundations/zouk-sample.mp4  (optional poster image: zouk-foundations/zouk-poster.jpg) -->
+      <video id="heroVideo" controls autoplay muted loop playsinline preload="auto" poster="zouk-poster.jpg">
+        <source src="zouk-sample.mp4" type="video/mp4" />
+      </video>
+      <div class="video-placeholder" aria-hidden="true">
+        <div>
+          <div style="font-size:2.5rem">▶</div>
+          <p style="margin:8px 0 0">Sample dance video coming soon</p>
+          <p style="font-size:.8rem;opacity:.7;margin:4px 0 0">Add <code>zouk-foundations/zouk-sample.mp4</code></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <h1>Brazilian Zouk <em>Foundations</em></h1>
+      <p>A 4-week closed-cohort course that takes you from your first step to dancing the core movements of Brazilian Zouk, with guided practice every week.</p>
+      <ul class="hero-meta">
+        <li>4 Wednesdays · from 23 Dec</li>
+        <li>90 min class + 30 min practica</li>
+        <li>Closing social</li>
+        <li>📍 White Sky House, Tiruvannamalai</li>
+      </ul>
+      <div class="deadline" id="heroDeadline"></div>
+      <p style="margin-top:22px"><a class="btn" href="#pricing">See prices &amp; register</a></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CLOSED COHORT ================= -->
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">Closed cohort</div>
+        <h2>One group, start to finish</h2>
+        <p class="lede">Foundation skills build directly on each other: each week relies on what the group learned the week before.</p>
+        <div class="note">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <div>
+            <strong>No drop-ins, by design.</strong>
+            <p style="margin:4px 0 0;color:var(--muted)">Drop-ins would slow the group down and lower the quality of the class for everyone, so the same group trains together all 4 weeks. Registration closes on <strong>21 December</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT YOU'LL LEARN ================= -->
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">What you'll learn</div>
+        <h2>The movements everything else is built on</h2>
+        <p class="lede">By the end of the course you'll be able to dance the foundational movements of Brazilian Zouk. Head movements and more advanced figures are learned on top of these later.</p>
+
+        <ul class="moves" aria-label="Movements covered">
+          <li class="move">Basico</li>
+          <li class="move">Viradinha</li>
+          <li class="move">Lateral</li>
+          <li class="move">Soltinho</li>
+          <li class="move">Ioio</li>
+          <li class="move bonus">Boomerang <span class="tag">bonus</span></li>
+        </ul>
+
+        <div class="split">
+          <div class="block-card">
+            <div class="big">90 min</div>
+            <h3 style="margin-top:8px">Class</h3>
+            <p class="time" id="classTime"></p>
+          </div>
+          <div class="block-card">
+            <div class="big">30 min</div>
+            <h3 style="margin-top:8px">Assisted practica</h3>
+            <p class="time" id="practicaTime"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCHEDULE ================= -->
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">Schedule</div>
+        <h2>Every Wednesday, 5:30 – 7:30 pm</h2>
+        <p class="lede">One class a week for 4 weeks. Each class is followed by an assisted practica where you practise with help on hand.</p>
+        <p class="venue">📍 <strong>White Sky House, Tiruvannamalai, India</strong> · <a href="https://www.google.com/maps/search/?api=1&amp;query=White+Sky+House+Tiruvannamalai" target="_blank" rel="noopener">Open in Maps</a></p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="eyebrow">Group course</div>
+        <h2>Prices</h2>
+        <p class="lede">The price covers all 4 classes, every practica and the closing social.</p>
+        <div class="deadline" id="pricingDeadline" style="margin-top:16px"></div>
+
+        <div class="prices">
+          <div class="price-card">
+            <h3>Individual</h3>
+            <div class="amount"><span data-price="3000"></span> <small>INR</small><span class="was" data-was="3000"></span></div>
+            <div class="save" data-save="3000"></div>
+            <ul>
+              <li>Full 4-week course</li>
+              <li>All assisted practicas</li>
+              <li>Closing social</li>
+            </ul>
+            <button class="btn block js-register" data-pass="group-individual">Register as an individual</button>
+          </div>
+          <div class="price-card featured">
+            <span class="badge">Best value</span>
+            <h3>Couple / Buddy pass</h3>
+            <div class="amount"><span data-price="5500"></span> <small>INR for 2</small><span class="was" data-was="5500"></span></div>
+            <div class="save" data-save="5500"></div>
+            <ul>
+              <li>2 people buying together</li>
+              <li>One leader + one follower</li>
+              <li>Everything in the individual pass</li>
+            </ul>
+            <button class="btn block js-register" data-pass="group-buddy">Register with a partner</button>
+          </div>
+        </div>
+        <p class="pay-note">Pay in INR (UPI), or from abroad by international card or transfer in EUR, USD, GBP or AUD. You'll get payment details after you register.</p>
+      </div>
+    </section>
+
+    <!-- ================= PRIVATE ================= -->
+    <section id="private">
+      <div class="wrap">
+        <div class="eyebrow">Private classes</div>
+        <h2>Wednesdays don't work, or you want to learn faster?</h2>
+        <p class="lede">Take private classes at a time that suits you. Rates in India are under 75% of my Australian prices.</p>
+
+        <div class="private-toggle" role="radiogroup" aria-label="Private class package">
+          <button role="radio" aria-checked="true" data-pkg="private-1">1 hour</button>
+          <button role="radio" aria-checked="false" data-pkg="private-5">5 hours</button>
+          <button role="radio" aria-checked="false" data-pkg="private-10">10 hours</button>
+        </div>
+
+        <div class="private-result">
+          <div>
+            <div class="amount" id="pvtTotal"></div>
+            <div class="detail" id="pvtDetail"></div>
+          </div>
+          <button class="btn js-register" id="pvtBtn" data-pass="private-1">Book private classes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Brazilian Zouk Foundations with Shivam Sai Gupta · Questions? Message me on WhatsApp.
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta">
+    <a class="btn block" href="#pricing">Register · <span id="stickyPrice"></span></a>
+  </div>
+
+  <!-- ================= REGISTRATION DIALOG ================= -->
+  <dialog id="regDialog" aria-labelledby="regTitle">
+    <div class="modal-head">
+      <h3 id="regTitle">Register</h3>
+      <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="regForm" novalidate>
+        <!--
+          Submissions go to YOUR inbox via Web3Forms (free, no backend needed).
+          1. Go to https://web3forms.com, enter your email, and copy the Access Key it emails you.
+          2. Paste it below in place of YOUR_WEB3FORMS_ACCESS_KEY.
+        -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="subject" value="New Zouk registration" />
+        <input type="hidden" name="from_name" value="Zouk Foundations page" />
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div class="summary" id="regSummary"></div>
+
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="f-wa">WhatsApp number</label>
+          <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required />
+          <div class="hint">Include your country code.</div>
+        </div>
+
+        <div class="field">
+          <label for="f-pass">Pass</label>
+          <select id="f-pass" name="pass" required>
+            <optgroup label="Group course" id="groupOptions">
+              <option value="group-individual">Group course: Individual</option>
+              <option value="group-buddy">Group course: Couple / Buddy pass (2 people)</option>
+            </optgroup>
+            <optgroup label="Private classes">
+              <option value="private-1">Private: 1 hour</option>
+              <option value="private-5">Private: 5-hour package</option>
+              <option value="private-10">Private: 10-hour package</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <fieldset class="field" id="roleField">
+          <legend>Your role</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="role" value="Leader" /> Leader</label>
+            <label><input type="radio" name="role" value="Follower" /> Follower</label>
+            <label><input type="radio" name="role" value="Not sure yet" /> Not sure yet</label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="partnerField">
+          <label for="f-partner">Partner's name</label>
+          <input id="f-partner" name="partner_name" type="text" />
+          <div class="hint">Buddy passes are for one leader and one follower registering together.</div>
+        </div>
+
+        <div class="field">
+          <label for="f-pay">How will you pay?</label>
+          <select id="f-pay" name="payment_method" required>
+            <option value="" disabled selected>Choose a currency / method</option>
+            <option>INR: UPI</option>
+            <option>EUR: Revolut or bank transfer</option>
+            <option>USD: Revolut or bank transfer</option>
+            <option>GBP: Revolut or bank transfer</option>
+            <option>AUD: PayID</option>
+          </select>
+        </div>
+
+        <input type="hidden" name="quoted_price" id="f-quote" />
+
+        <button class="btn block" type="submit" id="submitBtn">Send registration</button>
+        <p class="form-error hidden" id="formError" role="alert"></p>
+      </form>
+
+      <div class="thanks hidden" id="thanks" role="status">
+        <div class="check" aria-hidden="true">✓</div>
+        <h3>Thank you!</h3>
+        <p style="margin-top:8px">You will receive payment instructions within 24 hours.<br /><strong style="color:var(--ink)">Registration is not confirmed until payment is received.</strong></p>
+        <button class="btn ghost" type="button" data-close style="margin-top:8px">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    /* ======== EDIT THESE IF ANYTHING CHANGES ======== */
+    var CONFIG = {
+      // All times are India time (IST, UTC+05:30)
+      discountEndsAt: '2026-12-19T00:00:00+05:30',   // 15% off if registered before 19 Dec
+      registrationEndsAt: '2026-12-22T00:00:00+05:30', // registration open through 21 Dec
+      discount: 0.15,
+      classTime: '5:30 pm – 7:00 pm',
+      practicaTime: '7:00 pm – 7:30 pm',
+      classDates: ['2026-12-23', '2026-12-30', '2027-01-06', '2027-01-13'],
+      socialNote: 'Optional 3-hour social after class. Dance freely with everything you learned.'
+    };
+    var PRIVATE = {
+      'private-1':  { hours: 1,  rate: 2500, label: '1 hour, no commitment' },
+      'private-5':  { hours: 5,  rate: 2000, label: '5-hour package' },
+      'private-10': { hours: 10, rate: 1800, label: '10-hour package' }
+    };
+    var GROUP = {
+      'group-individual': { base: 3000, label: 'Group course: Individual' },
+      'group-buddy':      { base: 5500, label: 'Group course: Couple / Buddy pass (2 people)' }
+    };
+    /* ================================================= */
+
+    var discountEnd = new Date(CONFIG.discountEndsAt);
+    var regEnd = new Date(CONFIG.registrationEndsAt);
+    var fmt = function (n) { return n.toLocaleString('en-IN'); };
+    var now = function () { return new Date(); };
+    var discountActive = function () { return now() < discountEnd; };
+    var regOpen = function () { return now() < regEnd; };
+    var groupPrice = function (base) { return discountActive() ? Math.round(base * (1 - CONFIG.discount)) : base; };
+
+    /* ---- Video placeholder if file missing ---- */
+    var video = document.getElementById('heroVideo');
+    var box = document.getElementById('videoBox');
+    var source = video.querySelector('source');
+    var markMissing = function () { box.classList.add('missing'); };
+    source.addEventListener('error', markMissing);
+    video.addEventListener('error', markMissing);
+    if (video.networkState === 3) markMissing();
+
+    /* ---- Times & timeline ---- */
+    document.getElementById('classTime').textContent = 'Wednesdays, ' + CONFIG.classTime;
+    document.getElementById('practicaTime').textContent = 'Right after, ' + CONFIG.practicaTime;
+    var tl = document.getElementById('timeline');
+    CONFIG.classDates.forEach(function (iso, i) {
+      var d = new Date(iso + 'T12:00:00+05:30');
+      var last = i === CONFIG.classDates.length - 1;
+      var li = document.createElement('li');
+      if (last) li.className = 'social';
+      li.innerHTML =
+        '<div class="date"><div class="d">' + d.getUTCDate() + '</div><div class="m">' +
+        d.toLocaleString('en-GB', { month: 'short', timeZone: 'Asia/Kolkata' }) + '</div></div>' +
+        '<div><strong>' + d.toLocaleString('en-GB', { weekday: 'long', timeZone: 'Asia/Kolkata' }) + ' · Class ' + (i + 1) + (last ? ' + closing social 🎉' : '') + '</strong>' +
+        '<div class="sub">' + CONFIG.classTime + ' class · ' + CONFIG.practicaTime + ' practica' +
+        (last ? '<br>' + CONFIG.socialNote : '') + '</div></div>';
+      tl.appendChild(li);
+    });
+
+    /* ---- Deadlines + prices (live) ---- */
+    function countdown(to) {
+      var ms = to - now();
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      return (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm';
+    }
+    function deadlineHTML() {
+      if (!regOpen()) return '<strong>Registration for this cohort is closed.</strong> <span>Private classes are still available below.</span>';
+      if (discountActive()) return '<strong>15% early-bird discount</strong><span>if you register before 19 Dec · ends in <span class="countdown">' + countdown(discountEnd) + '</span></span>';
+      return '<strong>Registration closes 21 Dec</strong><span>closes in <span class="countdown">' + countdown(regEnd) + '</span></span>';
+    }
+    function render() {
+      var html = deadlineHTML();
+      document.getElementById('heroDeadline').innerHTML = html;
+      document.getElementById('pricingDeadline').innerHTML = html;
+      document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = fmt(groupPrice(+el.dataset.price)); });
+      document.querySelectorAll('[data-was]').forEach(function (el) { el.textContent = discountActive() ? fmt(+el.dataset.was) : ''; });
+      document.querySelectorAll('[data-save]').forEach(function (el) {
+        var b = +el.dataset.save;
+        el.textContent = discountActive() ? 'You save ' + fmt(b - groupPrice(b)) + ' INR with early-bird' : '';
+      });
+      var open = regOpen();
+      document.querySelectorAll('.js-register[data-pass^="group"]').forEach(function (b) {
+        b.disabled = !open;
+        if (!open) b.textContent = 'Registration closed';
+      });
+      document.getElementById('groupOptions').disabled = !open;
+      document.getElementById('stickyPrice').textContent = open ? 'from ' + fmt(groupPrice(3000)) + ' INR' : 'Private classes';
+      if (!open) document.querySelector('#stickyCta a').setAttribute('href', '#private');
+      updateSummary();
+    }
+
+    /* ---- Private package picker ---- */
+    var pvtBtn = document.getElementById('pvtBtn');
+    function showPkg(key) {
+      var p = PRIVATE[key];
+      document.getElementById('pvtTotal').innerHTML = fmt(p.rate * p.hours) + ' <small>INR</small>';
+      document.getElementById('pvtDetail').textContent = p.label + ' · ' + fmt(p.rate) + ' INR per hour' +
+        (p.hours > 1 ? ' · save ' + fmt((2500 - p.rate) * p.hours) + ' INR vs single hours' : '');
+      pvtBtn.dataset.pass = key;
+      pvtBtn.textContent = 'Book ' + (p.hours === 1 ? '1 hour' : p.hours + ' hours');
+    }
+    document.querySelectorAll('.private-toggle button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.private-toggle button').forEach(function (x) { x.setAttribute('aria-checked', 'false'); });
+        b.setAttribute('aria-checked', 'true');
+        showPkg(b.dataset.pkg);
+      });
+    });
+    showPkg('private-1');
+
+    /* ---- Registration dialog ---- */
+    var dlg = document.getElementById('regDialog');
+    var form = document.getElementById('regForm');
+    var passSel = document.getElementById('f-pass');
+    var thanks = document.getElementById('thanks');
+    var errEl = document.getElementById('formError');
+
+    function priceFor(key) {
+      if (GROUP[key]) {
+        var p = groupPrice(GROUP[key].base);
+        return { text: fmt(p) + ' INR' + (discountActive() ? ' (15% early-bird applied)' : ''), label: GROUP[key].label };
+      }
+      var v = PRIVATE[key];
+      return { text: fmt(v.rate * v.hours) + ' INR (' + fmt(v.rate) + ' INR/hour)', label: 'Private: ' + v.label };
+    }
+    function updateSummary() {
+      var key = passSel.value;
+      if (!key) return;
+      var info = priceFor(key);
+      document.getElementById('regSummary').innerHTML = '<strong>' + info.label + '</strong><br>' + info.text;
+      document.getElementById('f-quote').value = info.label + ' | ' + info.text;
+      var isGroup = key.indexOf('group') === 0;
+      document.getElementById('roleField').classList.toggle('hidden', !isGroup);
+      document.getElementById('partnerField').classList.toggle('hidden', key !== 'group-buddy');
+      document.getElementById('f-partner').required = key === 'group-buddy';
+      document.getElementById('regTitle').textContent = isGroup ? 'Register for the course' : 'Book private classes';
+    }
+    passSel.addEventListener('change', updateSummary);
+
+    function openDialog(pass) {
+      form.classList.remove('hidden');
+      thanks.classList.add('hidden');
+      errEl.classList.add('hidden');
+      if (pass) passSel.value = pass;
+      if (!regOpen() && passSel.value.indexOf('group') === 0) passSel.value = 'private-1';
+      updateSummary();
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      setTimeout(function () { document.getElementById('f-name').focus(); }, 50);
+    }
+    document.querySelectorAll('.js-register').forEach(function (b) {
+      b.addEventListener('click', function () { openDialog(b.dataset.pass); });
+    });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errEl.classList.add('hidden');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      if (passSel.value.indexOf('group') === 0 && !regOpen()) {
+        errEl.textContent = 'Registration for the group course has closed. Please choose a private package.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      var btn = document.getElementById('submitBtn');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var data = Object.fromEntries(new FormData(form));
+      data.pass = priceFor(passSel.value).label;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error(res.message || 'Submission failed');
+          form.reset();
+          form.classList.add('hidden');
+          thanks.classList.remove('hidden');
+        })
+        .catch(function () {
+          errEl.textContent = 'Sorry, something went wrong sending your registration. Please try again, or message me on WhatsApp.';
+          errEl.classList.remove('hidden');
+        })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Send registration'; });
+    });
+
+    /* ---- Sticky mobile CTA once past hero ---- */
+    var sticky = document.getElementById('stickyCta');
+    var pricing = document.getElementById('pricing');
+    window.addEventListener('scroll', function () {
+      var pastHero = window.scrollY > window.innerHeight * 0.8;
+      var r = pricing.getBoundingClientRect();
+      var atPricing = r.top < window.innerHeight && r.bottom > 0;
+      sticky.classList.toggle('show', pastHero && !atPricing);
+    }, { passive: true });
+
+    render();
+    setInterval(render, 30000);
+  })();
+  </script>
+</body>
+</html>
