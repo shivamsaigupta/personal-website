@@ -118,6 +118,8 @@
     .date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; }
     .date .d { font-family: Fraunces, serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
     .date .m { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .venue { margin: 14px 0 0; }
+    .venue a { color: var(--accent); }
     .timeline .sub { color: var(--muted); font-size: .9rem; }
     .timeline li.social { border-color: #f7c9ab; background: var(--accent-soft); }
 
@@ -200,6 +202,7 @@
         <li>4 Wednesdays · from 23 Dec</li>
         <li>90 min class + 30 min practica</li>
         <li>Closing social</li>
+        <li>📍 White Sky House, Tiruvannamalai</li>
       </ul>
       <div class="deadline" id="heroDeadline"></div>
       <p style="margin-top:22px"><a class="btn" href="#pricing">See prices &amp; register</a></p>
@@ -258,8 +261,9 @@
     <section>
       <div class="wrap">
         <div class="eyebrow">Schedule</div>
-        <h2>Every Wednesday evening</h2>
+        <h2>Every Wednesday, 5:30 – 7:30 pm</h2>
         <p class="lede">One class a week for 4 weeks. Each class is followed by an assisted practica where you practise with help on hand.</p>
+        <p class="venue">📍 <strong>White Sky House, Tiruvannamalai, India</strong> · <a href="https://www.google.com/maps/search/?api=1&amp;query=White+Sky+House+Tiruvannamalai" target="_blank" rel="noopener">Open in Maps</a></p>
         <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
@@ -479,7 +483,7 @@
       li.innerHTML =
         '<div class="date"><div class="d">' + d.getUTCDate() + '</div><div class="m">' +
         d.toLocaleString('en-GB', { month: 'short', timeZone: 'Asia/Kolkata' }) + '</div></div>' +
-        '<div><strong>Class ' + (i + 1) + (last ? ' + closing social 🎉' : '') + '</strong>' +
+        '<div><strong>' + d.toLocaleString('en-GB', { weekday: 'long', timeZone: 'Asia/Kolkata' }) + ' · Class ' + (i + 1) + (last ? ' + closing social 🎉' : '') + '</strong>' +
         '<div class="sub">' + CONFIG.classTime + ' class · ' + CONFIG.practicaTime + ' practica' +
         (last ? '<br>' + CONFIG.socialNote : '') + '</div></div>';
       tl.appendChild(li);
