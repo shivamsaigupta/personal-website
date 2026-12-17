@@ -600,22 +600,25 @@
       }
       var btn = document.getElementById('submitBtn');
       btn.disabled = true; btn.textContent = 'Sending…';
-      var data = Object.fromEntries(new FormData(form));
-      data.pass = priceFor(passSel.value).label;
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      })
-        .then(function (r) { return r.json(); })
+      var data = new FormData(form);
+      data.set('pass', priceFor(passSel.value).label);
+      // Plain form POST (no JSON headers) = a "simple" request, so the browser skips the CORS preflight.
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var res; try { res = JSON.parse(t); } catch (_) { res = { success: false, message: 'HTTP ' + r.status }; }
+            return res;
+          });
+        })
         .then(function (res) {
           if (!res.success) throw new Error(res.message || 'Submission failed');
           form.reset();
           form.classList.add('hidden');
           thanks.classList.remove('hidden');
         })
-        .catch(function () {
-          errEl.textContent = 'Sorry, something went wrong sending your registration. Please try again, or message me on WhatsApp.';
+        .catch(function (err) {
+          console.error('Registration failed:', err);
+          errEl.textContent = 'Sorry, something went wrong sending your registration. Please try again, or message me on WhatsApp. (' + (err && err.message ? err.message : 'network error') + ')';
           errEl.classList.remove('hidden');
         })
         .finally(function () { btn.disabled = false; btn.textContent = 'Send registration'; });
