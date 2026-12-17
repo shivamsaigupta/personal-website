@@ -106,8 +106,6 @@
       border: 1.5px solid var(--accent); background: var(--accent-soft); color: #7c2d12; border-radius: 999px; padding: 8px 16px;
       font: 600 1rem Inter, sans-serif;
     }
-    .move.bonus { border-style: dashed; background: var(--card); }
-    .move .tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-left: 4px; }
 
     /* Timeline */
     .timeline { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
@@ -231,7 +229,7 @@
       <div class="wrap">
         <div class="eyebrow">What you'll learn</div>
         <h2>The movements everything else is built on</h2>
-        <p class="lede">By the end of the course you'll be able to dance the foundational movements of Brazilian Zouk. Head movements and more advanced figures are learned on top of these later.</p>
+        <p class="lede">By the end of the course you'll be able to dance the foundational movements of Brazilian Zouk. They give you a solid base to build head movements and more advanced figures on.</p>
 
         <ul class="moves" aria-label="Movements covered">
           <li class="move">Basico</li>
@@ -239,7 +237,7 @@
           <li class="move">Lateral</li>
           <li class="move">Soltinho</li>
           <li class="move">Ioio</li>
-          <li class="move bonus">Boomerang <span class="tag">bonus</span></li>
+          <li class="move">Boomerang (Bonus)</li>
         </ul>
 
         <div class="split">
@@ -322,6 +320,7 @@
           <div>
             <div class="amount" id="pvtTotal"></div>
             <div class="detail" id="pvtDetail"></div>
+            <div class="detail" id="pvtFlex"></div>
           </div>
           <button class="btn js-register" id="pvtBtn" data-pass="private-1">Book private classes</button>
         </div>
@@ -382,8 +381,8 @@
             </optgroup>
             <optgroup label="Private classes">
               <option value="private-1">Private: 1 hour</option>
-              <option value="private-5">Private: 5-hour package</option>
-              <option value="private-10">Private: 10-hour package</option>
+              <option value="private-5">Private: 5 hours (use across sessions)</option>
+              <option value="private-10">Private: 10 hours (use across sessions)</option>
             </optgroup>
           </select>
         </div>
@@ -445,8 +444,8 @@
     };
     var PRIVATE = {
       'private-1':  { hours: 1,  rate: 2500, label: '1 hour, no commitment' },
-      'private-5':  { hours: 5,  rate: 2000, label: '5-hour package' },
-      'private-10': { hours: 10, rate: 1800, label: '10-hour package' }
+      'private-5':  { hours: 5,  rate: 2000, label: '5 hours' },
+      'private-10': { hours: 10, rate: 1800, label: '10 hours' }
     };
     var GROUP = {
       'group-individual': { base: 3000, label: 'Group course: Individual' },
@@ -528,6 +527,7 @@
       document.getElementById('pvtTotal').innerHTML = fmt(p.rate * p.hours) + ' <small>INR</small>';
       document.getElementById('pvtDetail').textContent = p.label + ' · ' + fmt(p.rate) + ' INR per hour' +
         (p.hours > 1 ? ' · save ' + fmt((2500 - p.rate) * p.hours) + ' INR vs single hours' : '');
+      document.getElementById('pvtFlex').textContent = p.hours > 1 ? 'Split your hours across as many sessions as you like, scheduled when it suits us both.' : '';
       pvtBtn.dataset.pass = key;
       pvtBtn.textContent = 'Book ' + (p.hours === 1 ? '1 hour' : p.hours + ' hours');
     }
